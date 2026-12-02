@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 public class Part01 {
-    private static final Map<Integer, Integer> COLORS = new HashMap<>();
+    static final Map<Integer, Integer> COLORS = new HashMap<>();
 
     static {
         COLORS.put((int) 'r', 0);
