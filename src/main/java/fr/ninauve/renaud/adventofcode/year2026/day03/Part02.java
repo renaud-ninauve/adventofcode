@@ -57,16 +57,12 @@ public class Part02 {
     private void countRotatedSquares(int row0, int col0) {
         final RowCol firstCorner = new RowCol(row0, col0);
         for (int row = row0 + 1; row < nbRows; row++) {
-            for (int col = col0 +1; col < nbCols; col++) {
+            for (int col = col0 + 1; col < nbCols; col++) {
                 RowCol secondCorner = new RowCol(row, col);
                 RowCol thirdCorner = secondCorner
-                        .translateToOrigin(firstCorner)
-                        .rotate(Math.PI/2)
-                        .translateFromOrigin(firstCorner);
+                        .rotate(firstCorner, Math.PI / 2);
                 RowCol fourthCorner = firstCorner
-                        .translateToOrigin(secondCorner)
-                        .rotate(-Math.PI/2)
-                        .translateFromOrigin(secondCorner);
+                        .rotate(secondCorner, -Math.PI / 2);
                 List<RowCol> corners = Stream.of(secondCorner, thirdCorner, fourthCorner)
                         .toList();
 
@@ -89,12 +85,14 @@ public class Part02 {
             return new RowCol(row + origin.row, col + origin.col);
         }
 
-        RowCol rotate(double angle) {
+        RowCol rotate(RowCol origin, double angle) {
+            RowCol translated = translateToOrigin(origin);
             double cos = Math.cos(angle);
             double sin = Math.sin(angle);
             return new RowCol(
-                    (int) Math.round(col * sin + row * cos),
-                    (int) Math.round(col * cos - row * sin));
+                    (int) Math.round(translated.col * sin + translated.row * cos),
+                    (int) Math.round(translated.col * cos - translated.row * sin))
+                    .translateFromOrigin(origin);
         }
     }
 }
