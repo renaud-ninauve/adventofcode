@@ -9,9 +9,8 @@ import java.util.stream.Gatherers;
 public class Part02 {
 
     public long solve(List<String> input) {
-        return input.stream()
-                .mapToLong(this::solve)
-                .sum();
+        String joined = String.join("", input);
+        return solve(joined);
     }
 
     private long solve(String input) {
