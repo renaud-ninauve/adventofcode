@@ -11,7 +11,7 @@ import java.text.DecimalFormat;
 import java.util.List;
 
 public class Solver {
-    private static final Problem PROBLEM = new Problem(2026, 5, 2);
+    private static final Problem PROBLEM = new Problem(2026, 6, 1);
 
     void main() throws ClassNotFoundException, URISyntaxException, IOException, NoSuchMethodException, InvocationTargetException, IllegalAccessException, InstantiationException {
         int year = PROBLEM.year();
