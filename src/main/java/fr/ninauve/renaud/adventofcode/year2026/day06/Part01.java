@@ -5,6 +5,10 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Part01 {
+    public List<List<String>> getGrid() {
+        return grid;
+    }
+
     Map<String, NavigableSet<String>> links;
     List<List<String>> grid = new ArrayList<>();
 
