@@ -26,7 +26,11 @@
       <version>1.18.48</version>
       <scope>provided</scope>
     </dependency>
-
+    <dependency>
+      <groupId>org.ojalgo</groupId>
+      <artifactId>ojalgo</artifactId>
+      <version>58.1.0</version>
+    </dependency>
     <!-- test -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
