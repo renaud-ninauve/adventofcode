@@ -31,6 +31,11 @@
       <artifactId>ojalgo</artifactId>
       <version>58.1.0</version>
     </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-geometry-io-euclidean</artifactId>
+      <version>1.0</version>
+    </dependency>
     <!-- test -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
